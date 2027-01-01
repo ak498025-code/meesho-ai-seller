@@ -12,6 +12,7 @@ from calculator import calculator_bp
 from orders import orders_bp
 from unified_orders import unified_orders_bp
 from expenses import expenses_bp
+from meesho_listing import listing_bp
 
 UPLOAD_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "uploads")
 ALLOWED_EXTENSIONS = {"csv", "xlsx", "xls"}
@@ -28,6 +29,7 @@ app.register_blueprint(calculator_bp)
 app.register_blueprint(orders_bp)
 app.register_blueprint(unified_orders_bp)
 app.register_blueprint(expenses_bp)
+app.register_blueprint(listing_bp)
 
 REPORT_ALIASES = {
     "orders": ["order id", "amazon order id", "merchant order id", "order item id", "sub order no", "sub order id", "sub_order_num", "order number"],
