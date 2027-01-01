@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero compact"><div><p class="eyebrow">MEESHO LISTING DETAILS</p><h1>{{ product.name }}</h1><p>Inventory SKU: {{ product.sku }} · Current stock: {{ product.stock }}</p></div></section>
+<section class="panel form-panel"><div class="panel-head"><div><h2>Catalogue information</h2><p class="muted">Enter accurate information for this product. Use the exact category and allowed values from your Meesho category template.</p></div></div>
+<form method="post" class="product-form"><div class="listing-form-grid">
+<label>Meesho product category *<input name="listing_category" required value="{{ draft.listing_category if draft else (product.category or '') }}" placeholder="Exact Meesho category"></label>
+<label>Product name / title *<input name="product_title" required maxlength="180" value="{{ draft.product_title if draft else product.name }}"></label>
+<label>Product ID (optional)<input name="product_id_external" value="{{ draft.product_id_external if draft else '' }}"></label>
+<label>Fabric / material<input name="fabric" value="{{ draft.fabric if draft else '' }}" placeholder="e.g. Cotton"></label>
+<label>Size chart<input name="size_chart" value="{{ draft.size_chart if draft else '' }}" placeholder="e.g. 0-3M, 3-6M, 6-9M"></label>
+<label>Colour<input name="color" value="{{ draft.color if draft else '' }}"></label>
+<label>Variation<input name="variation" value="{{ draft.variation if draft else '' }}" placeholder="e.g. Size / Colour"></label>
+<label>HSN code *<input name="hsn_code" required inputmode="numeric" value="{{ draft.hsn_code if draft else '' }}" placeholder="HSN digits as confirmed for product"></label>
+<label>GST rate<input name="gst_rate" value="{{ draft.gst_rate if draft else '' }}" placeholder="e.g. 5%"></label>
+<label>MRP (₹)<input type="number" min="0" step="0.01" name="mrp" value="{{ draft.mrp if draft else '0' }}"></label>
+<label>Final Meesho selling price (₹) *<input type="number" min="0" step="0.01" required name="meesho_price" value="{{ draft.meesho_price if draft else product.selling_price }}"></label>
+<label>Listing stock count<input type="number" min="0" step="1" name="listing_stock" value="{{ draft.listing_stock if draft else product.stock }}"></label>
+<label class="wide">Catalog / product description<textarea name="catalog_description" maxlength="1000">{{ draft.catalog_description if draft else '' }}</textarea></label>
+<label>Catalog starting price (₹)<input type="number" min="0" step="0.01" name="catalog_starting_price" value="{{ draft.catalog_starting_price if draft else product.selling_price }}"></label>
+<label>Image 1 URL<input type="url" name="image_1" value="{{ draft.image_1 if draft else '' }}" placeholder="Public image link"></label>
+<label>Image 2 URL<input type="url" name="image_2" value="{{ draft.image_2 if draft else '' }}"></label>
+<label>Image 3 URL<input type="url" name="image_3" value="{{ draft.image_3 if draft else '' }}"></label>
+<label>Image 4 URL<input type="url" name="image_4" value="{{ draft.image_4 if draft else '' }}"></label>
+<label>Image 5 URL<input type="url" name="image_5" value="{{ draft.image_5 if draft else '' }}"></label>
+</div><p class="listing-help">For bulk upload, Meesho may require image links generated through its Images Bulk Upload tool. Confirm the accepted link format in your current Supplier Panel template.</p>
+<div class="form-actions"><a class="text-link" href="{{ url_for('listing.listing_page') }}">Cancel</a><button type="submit">Save listing details</button></div></form></section>
+{% endblock %}
