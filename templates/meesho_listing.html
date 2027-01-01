@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero compact"><div><p class="eyebrow">CATALOGUE WORKSPACE</p><h1>Meesho Listing Manager</h1><p>Prepare product details, prices, stock and image links for Meesho catalogue uploads.</p></div><div class="hero-icon">▤</div></section>
+<section class="stats listing-stats">
+<article class="stat"><span>Products in inventory</span><strong>{{ total }}</strong></article>
+<article class="stat"><span>Listing drafts started</span><strong>{{ products|selectattr('listing_category')|list|length }}</strong></article>
+<article class="stat"><span>Basic details ready</span><strong>{{ ready }}</strong></article>
+</section>
+<section class="panel">
+<div class="panel-head"><div><p class="eyebrow">WORKFLOW</p><h2>Prepare your catalogue</h2><p class="muted">Add Meesho-specific details to each existing inventory product, then export the workbook.</p></div><a class="button-link" href="{{ url_for('listing.export_listing') }}">↓ Export Excel</a></div>
+<div class="listing-steps"><div><b>1. Choose product</b><span>Select a product from inventory.</span></div><div><b>2. Complete details</b><span>Category, HSN, price, size and image URLs.</span></div><div><b>3. Export workbook</b><span>Prepare your data for the category template.</span></div></div>
+<div class="table-wrap"><table><thead><tr><th>SKU</th><th>Product</th><th>Inventory category</th><th>Meesho category</th><th>Meesho price</th><th>HSN</th><th>Status</th><th>Action</th></tr></thead><tbody>
+{% for p in products %}<tr><td><b>{{ p.sku }}</b></td><td>{{ p.name }}</td><td>{{ p.category or "—" }}</td><td>{{ p.listing_category or "—" }}</td><td>{% if p.meesho_price %}₹{{ "{:,.2f}".format(p.meesho_price) }}{% else %}—{% endif %}</td><td>{{ p.hsn_code or "—" }}</td><td>{% if p.listing_category and p.product_title and p.hsn_code and p.meesho_price and p.meesho_price > 0 %}<span class="tag">Basic details ready</span>{% else %}<span class="tag warning">Needs details</span>{% endif %}</td><td><a class="text-link" href="{{ url_for('listing.edit_listing', product_id=p.id) }}">Edit listing →</a></td></tr>
+{% else %}<tr><td colspan="8" class="empty">Add products in Products before preparing listings.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+<section class="panel"><p class="eyebrow">IMPORTANT</p><h2>How the Excel export works</h2><p class="muted">Meesho uses category-specific Excel templates. Download the latest template from your Supplier Panel after selecting the exact category. This app's export is a working data sheet, not a replacement for that official template. Copy matching values into the official template and preserve its headers, dropdowns and validation sheets.</p><p class="muted">Upload product images in Meesho's Images Bulk Upload area and use the image links accepted by the current category template. Meesho reviews submitted catalogues through its quality-check process.</p></section>
+<section class="panel"><p class="eyebrow">COMING LATER</p><h2>Direct API listing</h2><p class="muted">This section is reserved for a future official Meesho API connection. It will remain inactive until Meesho provides approved API access and credentials for your seller account.</p></section>
+{% endblock %}
